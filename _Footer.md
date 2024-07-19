@@ -302,4 +302,6 @@ Presentación de los resultados de los experimentos realizados, incluyendo tabla
 
 ![Screenshot from 2024-07-19 10-59-56](https://github.com/user-attachments/assets/3c609d36-8de6-4b75-b2aa-60595dc41229)
 
+2. Vemos que nuestro Inverted-Index no supera en rendimiento al de postgreSQL
 
+![Screenshot from 2024-07-19 11-12-03](https://github.com/user-attachments/assets/5046b90b-996a-4b35-97fb-c0ddf05bbb89)
