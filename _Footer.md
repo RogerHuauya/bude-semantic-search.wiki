@@ -287,6 +287,16 @@ Presentación de los resultados de los experimentos realizados, incluyendo tabla
 | 1000 | 0.03004 | 0.22070 |
 | 2000 | 0.05893 | 0.60314 |
 
+| N  | MyIndex (Time) | PostgreSQL |
+|----|----------------|-----------------------------|
+| 1000  |671.612 ms|    13.524 ms  |
+| 2000  |681.134 ms|    15.813 ms  |
+| 4000  |681.871 ms|    16.312 ms  |
+| 8000  |691.241 ms|    18.954 ms  |
+| 16000 |745.314 ms|    21.538 ms  |
+| 32000 |779.091 ms|    27.358 ms  |
+| 64000 |836.413 ms|    38.912 ms  |
+
 ### Análisis y Discusión
 Discusión de los resultados obtenidos, análisis de la eficiencia y posibles áreas de mejora.
 
