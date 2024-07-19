@@ -5,7 +5,7 @@
 El objetivo de este proyecto es entender y aplicar los algoritmos de búsqueda y recuperación de información basados en contenido. El proyecto se divide en dos partes: 
 1. Construcción óptima de un índice invertido para tareas de búsqueda y recuperación en documentos de texto.
 2. Construcción de una estructura multidimensional (RTree) para dar soporte a la búsqueda y recuperación eficiente de imágenes y audio usando vectores característicos.
-.
+
 
 ### Descripción del Dominio de Datos y la Importancia de Aplicar Indexación
 El dominio de datos incluye grandes volúmenes de documentos textuales y objetos multimedia (imágenes y audio). La aplicación de técnicas de indexación es crucial para mejorar el rendimiento de las consultas y optimizar el uso de recursos. La indexación permite una búsqueda más rápida y eficiente, reduciendo significativamente el tiempo de respuesta y mejorando la precisión en la recuperación de información.
@@ -27,14 +27,15 @@ Descripción de las técnicas de indexación multidimensional, como R-trees o KD
 ### KNN Search
 En ambos, en primer lugar nos aseguramos de bajar la dimensionalidad para no provocar la maldición de esta, más adelante explicamos qué significa esta y como se da. 
 
-KNN-sequential: Primero iniciamos nuestra lista vacia la cual será la respuesta. Luego recorreremos todos los puntos, en cada iteración sacaremos la distancia euclidiana del punto que tenemos con el que vamos estamos iterando, luego tendremos 2 caminos: 
+###KNN-sequential: Primero iniciamos nuestra lista vacia la cual será la respuesta. Luego recorreremos todos los puntos, en cada iteración sacaremos la distancia euclidiana del punto que tenemos con el que vamos estamos iterando, luego tendremos 2 caminos: 
 
 1.- Si aún quedan espacios en nuestra lista, osea que la longitud de esta es menor que k, simplemente añadimos el punto, teniendo en cuenta que nuestra lista es un maxheap, para que el mayor valor siempre esté arriba. 
 
 2.- Ya no quedan sitios en nuestro maxheap, por lo tanto comparamos la distancia la cual ingresase con la mayor distancia de nuestro maxheap, si la que está por ingresar es menor, realizamos un pop y luego un push en nuestro maxheap, por otro lado si es mayor no se realiza ningún cambio. 
+
 Finalmente devolvemos la lista de IDs más cercanos.
 
-KNN-rtree: Primero tenemos que tener en consideración que el árbol ya está construido, esta búsqueda tendrá una variable que será la distancia al punto más alejado, inicialmente es INF y también tendremos nuestro maxheap vacio. La búsqueda se hará secuencial a los hijos del nodo actual donde estemos, iremos bajando en los nodos verificando que la distancia máxima actual es mayor a la distancia hacia el hijo del nodo actual, hasta encontrar las hojas. Una vez lleguemos a una hoja, entraremos sequencialmente a cada valor de esta y repetiremos los pasos que consideramos en la busqueda sequencial: 
+###KNN-rtree: Primero tenemos que tener en consideración que el árbol ya está construido, esta búsqueda tendrá una variable que será la distancia al punto más alejado, inicialmente es INF y también tendremos nuestro maxheap vacio. La búsqueda se hará secuencial a los hijos del nodo actual donde estemos, iremos bajando en los nodos verificando que la distancia máxima actual es mayor a la distancia hacia el hijo del nodo actual, hasta encontrar las hojas. Una vez lleguemos a una hoja, entraremos sequencialmente a cada valor de esta y repetiremos los pasos que consideramos en la busqueda sequencial: 
 
 1.- Si aún quedan espacios en nuestra lista, osea que la longitud de esta es menor que k, simplemente añadimos el punto, teniendo en cuenta que nuestra lista es un maxheap, para que el mayor valor siempre esté arriba. 
 
