@@ -27,26 +27,65 @@ Descripción de las técnicas de indexación multidimensional, como R-trees o KD
 ### KNN Search
 En ambos, en primer lugar nos aseguramos de bajar la dimensionalidad para no provocar la maldición de esta, más adelante explicamos qué significa esta y como se da. 
 
-### KNN-sequential: 
+#### KNN-sequential: 
 Primero iniciamos nuestra lista vacia la cual será la respuesta. Luego recorreremos todos los puntos, en cada iteración sacaremos la distancia euclidiana del punto que tenemos con el que vamos estamos iterando, luego tendremos 2 caminos: 
 
-1.- Si aún quedan espacios en nuestra lista, osea que la longitud de esta es menor que k, simplemente añadimos el punto, teniendo en cuenta que nuestra lista es un maxheap, para que el mayor valor siempre esté arriba. 
+1. Si aún quedan espacios en nuestra lista, osea que la longitud de esta es menor que k, simplemente añadimos el punto, teniendo en cuenta que nuestra lista es un maxheap, para que el mayor valor siempre esté arriba. 
 
-2.- Ya no quedan sitios en nuestro maxheap, por lo tanto comparamos la distancia la cual ingresase con la mayor distancia de nuestro maxheap, si la que está por ingresar es menor, realizamos un pop y luego un push en nuestro maxheap, por otro lado si es mayor no se realiza ningún cambio. 
+2. Ya no quedan sitios en nuestro maxheap, por lo tanto comparamos la distancia la cual ingresase con la mayor distancia de nuestro maxheap, si la que está por ingresar es menor, realizamos un pop y luego un push en nuestro maxheap, por otro lado si es mayor no se realiza ningún cambio. 
 
 Finalmente devolvemos la lista de IDs más cercanos.
 
-### KNN-rtree: 
+#### KNN-rtree: 
 Primero tenemos que tener en consideración que el árbol ya está construido, esta búsqueda tendrá una variable que será la distancia al punto más alejado, inicialmente es INF y también tendremos nuestro maxheap vacio. La búsqueda se hará secuencial a los hijos del nodo actual donde estemos, iremos bajando en los nodos verificando que la distancia máxima actual es mayor a la distancia hacia el hijo del nodo actual, hasta encontrar las hojas. Una vez lleguemos a una hoja, entraremos sequencialmente a cada valor de esta y repetiremos los pasos que consideramos en la busqueda sequencial: 
 
-- 1 Si aún quedan espacios en nuestra lista, osea que la longitud de esta es menor que k, simplemente añadimos el punto, teniendo en cuenta que nuestra lista es un maxheap, para que el mayor valor siempre esté arriba. 
+1. Si aún quedan espacios en nuestra lista, osea que la longitud de esta es menor que k, simplemente añadimos el punto, teniendo en cuenta que nuestra lista es un maxheap, para que el mayor valor siempre esté arriba. 
 
-- 2 Ya no quedan sitios en nuestro maxheap, por lo tanto comparamos la distancia la cual ingresase con la mayor distancia de nuestro maxheap, si la que está por ingresar es menor, realizamos un pop y luego un push en nuestro maxheap, por otro lado si es mayor no se realiza ningún cambio. 
+2. Ya no quedan sitios en nuestro maxheap, por lo tanto comparamos la distancia la cual ingresase con la mayor distancia de nuestro maxheap, si la que está por ingresar es menor, realizamos un pop y luego un push en nuestro maxheap, por otro lado si es mayor no se realiza ningún cambio. 
 
 Finalmente devolvemos la lista de IDs más cercanos.
 
 ### Análisis de la Maldición de la Dimensionalidad y Cómo Mitigarlo
-Análisis de los problemas asociados con la alta dimensionalidad y las estrategias aplicadas para mitigar estos efectos, como la reducción de dimensionalidad o el uso de métricas alternativas.
+
+La "maldición de la dimensionalidad" es un fenómeno que ocurre cuando el número de dimensiones en un espacio de datos aumenta, lo que puede llevar a varios problemas en el análisis de datos y en la búsqueda de datos en índices multidimensionales. Este fenómeno afecta negativamente la eficiencia y la efectividad de muchos algoritmos que funcionan bien en espacios de baja dimensión.
+
+#### Problemas Causados por la Maldición de la Dimensionalidad
+
+1. **Aumento Exponencial del Volumen del Espacio**:
+   - A medida que aumentan las dimensiones, el volumen del espacio crece exponencialmente. Esto significa que los datos se dispersan más y las distancias entre los puntos se vuelven menos significativas.
+   
+2. **Disminución de la Densidad de los Datos**:
+   - En espacios de alta dimensión, los datos tienden a ser esparcidos, lo que puede hacer que cualquier punto de datos se vea como un "outlier".
+
+3. **Degradación de las Métricas de Distancia**:
+   - Las métricas de distancia como la distancia euclidiana se vuelven menos útiles porque la diferencia relativa entre las distancias se reduce. En alta dimensión, todas las distancias tienden a parecerse entre sí.
+
+4. **Aumento de la Complejidad Computacional**:
+   - Los algoritmos que dependen de cálculos de distancia y búsquedas vecinales pueden volverse prohibitivamente costosos en términos de tiempo y memoria.
+
+#### Mitigación de la Maldición de la Dimensionalidad
+
+Para contrarrestar estos problemas, se pueden aplicar varias técnicas:
+
+1. **Reducción de Dimensionalidad**:
+   - **Análisis de Componentes Principales (PCA)**: Reduce la dimensionalidad proyectando los datos a un espacio de menor dimensión que captura la mayor variabilidad de los datos.
+   - **t-Distributed Stochastic Neighbor Embedding (t-SNE)**: Técnica no lineal de reducción de dimensionalidad que es útil para la visualización de datos en 2 o 3 dimensiones.
+   - **Autoencoders**: Redes neuronales que aprenden una representación de baja dimensión de los datos.
+
+2. **Selección de Características**:
+   - Elimina las características menos importantes o redundantes para reducir la dimensionalidad del espacio de datos.
+
+3. **Uso de Métricas Apropiadas**:
+   - **Distancia de Manhattan (L1)** o **Distancia de Chebyshev** pueden ser más adecuadas en espacios de alta dimensión en comparación con la distancia Euclidiana (L2).
+
+4. **Estructuras de Datos Eficientes**:
+   - **Árboles KD (KD-Trees)**: Funcionan bien en dimensiones moderadas (hasta 10-20 dimensiones).
+   - **Árboles R (R-Trees)**: Útiles para consultas espaciales y trabajan bien en aplicaciones geoespaciales.
+   - **LSH (Locality-Sensitive Hashing)**: Técnica de hashing que permite una búsqueda más rápida en espacios de alta dimensión.
+
+5. **Normalización de Datos**:
+   - Escalar las características para que tengan la misma importancia relativa puede ayudar a mitigar los efectos negativos de la dimensionalidad.
+
 
 ## Frontend
 ### Diseño de la GUI
