@@ -47,7 +47,7 @@ Finalmente devolvemos la lista de IDs más cercanos.
 
 ### Análisis de la Maldición de la Dimensionalidad y Cómo Mitigarlo
 
-La "maldición de la dimensionalidad" es un fenómeno que ocurre cuando el número de dimensiones en un espacio de datos aumenta, lo que puede llevar a varios problemas en el análisis de datos y en la búsqueda de datos en índices multidimensionales. Este fenómeno afecta negativamente la eficiencia y la efectividad de muchos algoritmos que funcionan bien en espacios de baja dimensión.
+La "maldición de la dimensionalidad" es un fenómeno que ocurre cuando el número de dimensiones en un espacio de datos es muy grande, lo que puede llevar a varios problemas en el análisis de datos y en la búsqueda de datos en índices multidimensionales. Este fenómeno afecta negativamente la eficiencia y la efectividad de muchos algoritmos que funcionan bien en espacios de baja dimensión.
 
 #### Problemas Causados por la Maldición de la Dimensionalidad
 
@@ -68,7 +68,7 @@ La "maldición de la dimensionalidad" es un fenómeno que ocurre cuando el núme
 Para contrarrestar estos problemas, se pueden aplicar varias técnicas:
 
 1. **Reducción de Dimensionalidad**:
-   - **Análisis de Componentes Principales (PCA)**: Reduce la dimensionalidad proyectando los datos a un espacio de menor dimensión que captura la mayor variabilidad de los datos.
+   - **Análisis de Componentes Principales (PCA)**: Reduce la dimensionalidad proyectando los datos a un espacio de menor dimensión que captura la mayor variabilidad de los datos. (La cual usamos en nuestro proyecto)
    - **t-Distributed Stochastic Neighbor Embedding (t-SNE)**: Técnica no lineal de reducción de dimensionalidad que es útil para la visualización de datos en 2 o 3 dimensiones.
    - **Autoencoders**: Redes neuronales que aprenden una representación de baja dimensión de los datos.
 
