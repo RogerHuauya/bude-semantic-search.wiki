@@ -12,13 +12,90 @@ El dominio de datos incluye grandes volúmenes de documentos textuales y objetos
 
 ## Backend: Índice Invertido
 ### Construcción del Índice Invertido en Memoria Secundaria
-El índice invertido se construye a partir de los documentos almacenados en memoria secundaria. Este proceso incluye la tokenización, normalización y almacenamiento de términos junto con sus correspondientes listas de documentos.
+1. Preparación y Preprocesamiento de Datos
+
+La preparación de los datos implica la lectura de un archivo CSV que contiene las canciones de Spotify, donde cada fila representa una canción con sus respectivas letras. El preprocesamiento de los datos incluye la tokenización, eliminación de stopwords y stemming de las palabras en las letras de las canciones. Para ello, se utiliza el SnowballStemmer y la lista de stopwords del NLTK para el idioma inglés.
+
+python
+```
+self.stemmer = SnowballStemmer(lang)  # Stemmer
+self.stoplist = stopwords.words(lang)  # Stopwords
+```
+
+2. División de Datos en Bloques
+
+Para manejar eficientemente grandes volúmenes de datos, los documentos se dividen en bloques. Cada bloque contiene un subconjunto de documentos, permitiendo la construcción del índice invertido de manera incremental y manejable.
+
+python
+
+```
+chunks = pd.read_csv(read_path, chunksize=self.block_size, usecols=[index_col, 'language'])
+```
+
+3. Construcción del Índice Parcial
+
+Dentro de cada bloque, se construye un índice parcial que mapea términos a sus respectivas frecuencias en los documentos. Estos índices parciales se ordenan y se guardan como archivos JSON, denominados "bloques".
+
+python
+```
+partial_index: DefaultDict[str, Counter] = defaultdict(Counter)
+# Procesamiento de cada documento dentro del bloque
+for idx, doc in chunk[BM].iterrows():
+    partial_counter = self.preprocess(doc.iloc[0])
+    for word, tf in partial_counter.items():
+        partial_index[word][idx] = tf
+        self.df[word] += 1
+# Guardar el índice parcial ordenado
+ordered_partial_index = {term: dict(sorted(posting.items())) for term, posting in sorted(partial_index.items())}
+self.write_block(ordered_partial_index, block_num=i, height=0)
+```
+
+4. Fusión de Bloques
+
+Los bloques parciales se fusionan utilizando un algoritmo de merge. Este proceso combina los índices parciales en un índice global, manteniendo los datos ordenados y distribuidos en la cantidad de chunks requeridos.
+
+python
+```
+self.merge_split()
+```
 
 ### Ejecución Óptima de Consultas Aplicando Similitud de Coseno
-Para la ejecución de consultas, se aplica la similitud de coseno, una técnica que permite medir la similitud entre el vector de consulta y los vectores de documentos indexados, optimizando así la recuperación de información relevante.
+1. Preprocesamiento de la Consulta
 
-### Construcción del Índice Invertido en PostgreSQL/MongoDB
-Explicación detallada de cómo se implementa y construye el índice invertido utilizando PostgreSQL o MongoDB. Incluye diagramas y ejemplos de código.
+La consulta del usuario se preprocesa de manera similar a los documentos, incluyendo tokenización, eliminación de stopwords y stemming. Se genera un vector TF-IDF para la consulta basado en la frecuencia de términos en la consulta y el índice inverso.
+
+python
+```
+query_counter = self.preprocess_query(query_str)
+query_tf_idf = self.compute_query_tf_idf(query_counter, total_docs)
+```
+
+2. Recuperación de Documentos Relevantes
+
+Se identifican los documentos relevantes que contienen los términos de la consulta. Este proceso involucra la carga de los bloques de índice correspondientes y la extracción de las frecuencias de términos.
+
+python
+```
+relevant_docs = self.get_relevant_docs(list(query_counter.keys()))
+```
+
+3. Cálculo de Similitud de Coseno
+
+Para cada documento relevante, se calcula la similitud de coseno entre el vector TF-IDF de la consulta y el vector TF-IDF del documento. Este cálculo permite identificar los documentos más similares a la consulta.
+
+python
+```
+similarities = self.compute_cosine_similarity(query_tf_idf, relevant_docs, doc_norms)
+```
+
+4. Retorno de Resultados
+
+Los documentos se ordenan en función de su similitud con la consulta y se devuelven los documentos más relevantes.
+
+python
+```
+return heapq.nlargest(k, similarities, key=lambda x: x[1])
+```
 
 ## Backend: Índice Multidimensional
 ### Descripción de la Técnica de Indexación de las Librerías Utilizadas
