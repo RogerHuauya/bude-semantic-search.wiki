@@ -99,7 +99,44 @@ return heapq.nlargest(k, similarities, key=lambda x: x[1])
 
 ## Backend: Índice Multidimensional
 ### Descripción de la Técnica de Indexación de las Librerías Utilizadas
-Descripción de las técnicas de indexación multidimensional, como R-trees o KD-trees, implementadas a través de librerías específicas.
+##### Estructura del Nodo
+
+Cada nodo en un R-Tree puede ser un nodo interno o un nodo hoja. Los nodos internos contienen referencias a otros nodos y los nodos hoja contienen referencias a los objetos espaciales. Cada entrada en un nodo contiene:
+
+    Un identificador de objeto o nodo.
+    Un Rectángulo Delimitador Mínimo (MBR - Minimum Bounding Rectangle) que define los límites espaciales del objeto o de los nodos hijos.
+
+##### Algoritmo de Inserción
+
+    Selección del Nodo Hoja:
+        Inicio en la Raíz: La inserción comienza en el nodo raíz.
+        Descenso Recursivo: Se selecciona recursivamente el nodo hijo cuya MBR requiere la menor expansión para incluir el nuevo objeto. Esto minimiza el área total cubierta y la superposición de MBRs.
+
+    Inserción en el Nodo Hoja:
+        Espacio Disponible: Si el nodo hoja tiene espacio disponible (es decir, no ha alcanzado su capacidad máxima), el objeto se inserta directamente en este nodo.
+        Nodo Lleno: Si el nodo hoja está lleno, se procede a dividir el nodo.
+
+##### División (Split) de Nodos
+
+Cuando un nodo se llena, se divide en dos nodos para mantener el árbol balanceado y eficiente:
+
+    Selección de Entradas para la División:
+        Se seleccionan dos entradas para ser las "semillas" de los nuevos nodos.
+        Las entradas restantes se distribuyen entre los dos nuevos nodos, generalmente de manera que minimice la superposición de los MBRs.
+
+    Creación de Nuevos Nodos:
+        Las entradas seleccionadas se colocan en dos nuevos nodos.
+        Los MBRs de los nuevos nodos se ajustan para reflejar las nuevas entradas.
+
+    Propagación:
+        Si la división de un nodo hoja provoca que su nodo padre también se llene, se repite el proceso de división en el nodo padre. Este proceso puede propagarse hasta la raíz del árbol.
+
+##### Ajuste de MBRs
+
+Después de insertar un objeto o dividir un nodo, los MBRs de los nodos ancestros se ajustan para reflejar los cambios. Esto se propaga hacia arriba en el árbol:
+
+    Ajuste Local: El MBR del nodo actual se ajusta para incluir el nuevo objeto o las nuevas divisiones.
+    Propagación Ascendente: Este ajuste se propaga hacia los nodos padres, ajustando sus MBRs para reflejar los cambios en sus nodos hijos.
 
 ### KNN Search
 En ambos, en primer lugar nos aseguramos de bajar la dimensionalidad para no provocar la maldición de esta, más adelante explicamos qué significa esta y como se da. 
