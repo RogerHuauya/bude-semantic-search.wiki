@@ -298,7 +298,6 @@ Presentación de los resultados de los experimentos realizados, incluyendo tabla
 | 64000 |836.413 ms|    38.912 ms  |
 
 ### Análisis y Discusión
-Discusión de los resultados obtenidos, análisis de la eficiencia y posibles áreas de mejora.
+1. Vemos que el K-Nearest Search del Rtree funciona más rápido que su búsqueda sequencial. 
+![rtree](images/rtree.png)
 
-## Imágenes y Diagramas
-Incluir diagramas explicativos y cualquier imagen que ayude a la comprensión del proyecto.
