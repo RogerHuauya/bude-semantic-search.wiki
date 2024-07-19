@@ -25,7 +25,8 @@ Explicación detallada de cómo se implementa y construye el índice invertido u
 Descripción de las técnicas de indexación multidimensional, como R-trees o KD-trees, implementadas a través de librerías específicas.
 
 ### KNN Search
-En ambos, en primer lugar nos aseguramos de bajar la dimensionalidad para no provocar la maldición de esta, más adelante explicamos qué significa esta y como se da. KNN-sequential: Primero iniciamos nuestra lista vacia la cual será la respuesta. Luego recorreremos todos los puntos, en cada iteración sacaremos la distancia euclidiana del punto que tenemos con el que vamos estamos iterando, luego tendremos 2 caminos: 
+En ambos, en primer lugar nos aseguramos de bajar la dimensionalidad para no provocar la maldición de esta, más adelante explicamos qué significa esta y como se da. 
+KNN-sequential: Primero iniciamos nuestra lista vacia la cual será la respuesta. Luego recorreremos todos los puntos, en cada iteración sacaremos la distancia euclidiana del punto que tenemos con el que vamos estamos iterando, luego tendremos 2 caminos: 
 1.- Si aún quedan espacios en nuestra lista, osea que la longitud de esta es menor que k, simplemente añadimos el punto, teniendo en cuenta que nuestra lista es un maxheap, para que el mayor valor siempre esté arriba. 
 2.- Ya no quedan sitios en nuestro maxheap, por lo tanto comparamos la distancia la cual ingresase con la mayor distancia de nuestro maxheap, si la que está por ingresar es menor, realizamos un pop y luego un push en nuestro maxheap, por otro lado si es mayor no se realiza ningún cambio. 
 Finalmente devolvemos la lista de IDs más cercanos.
