@@ -299,6 +299,7 @@ Presentación de los resultados de los experimentos realizados, incluyendo tabla
 
 ### Análisis y Discusión
 1. Vemos que el K-Nearest Search del Rtree funciona más rápido que su búsqueda sequencial. 
-![Rendimiento de R-tree vs Sequential Search](images/rtree.png)
+
+![Screenshot from 2024-07-19 10-59-56](https://github.com/user-attachments/assets/3c609d36-8de6-4b75-b2aa-60595dc41229)
 
 
