@@ -279,6 +279,14 @@ Funcionalidades Adicionales
 ### Tablas y Gráficos de los Resultados Experimentales
 Presentación de los resultados de los experimentos realizados, incluyendo tablas y gráficos que muestren el rendimiento y eficiencia de las técnicas implementadas.
 
+| K value | R-tree | Sequential |
+|--------------|--------------|--------------|
+| 5 | 0.00326 | 0.09807 |
+| 50 | 0.00671 | 0.14304 |
+| 500 | 0.01044 | 0.17004 |
+| 1000 | 0.03004 | 0.22070 |
+| 2000 | 0.05893 | 0.60314 |
+
 ### Análisis y Discusión
 Discusión de los resultados obtenidos, análisis de la eficiencia y posibles áreas de mejora.
 
