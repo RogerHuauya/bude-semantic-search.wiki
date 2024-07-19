@@ -99,6 +99,7 @@ return heapq.nlargest(k, similarities, key=lambda x: x[1])
 
 ## Backend: Índice Multidimensional
 ### Descripción de la Técnica de Indexación de las Librerías Utilizadas
+En cuanto al funcionamiento de la técnica de indexación, la documentación de la librería R-Tree nos dice lo siguiente: 
 ##### Estructura del Nodo
 
 Cada nodo en un R-Tree puede ser un nodo interno o un nodo hoja. Los nodos internos contienen referencias a otros nodos y los nodos hoja contienen referencias a los objetos espaciales. Cada entrada en un nodo contiene:
