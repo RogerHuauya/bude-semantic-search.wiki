@@ -207,16 +207,78 @@ Para contrarrestar estos problemas, se pueden aplicar varias técnicas:
 
 ## Frontend
 ### Diseño de la GUI
-Descripción del diseño de la interfaz gráfica de usuario (GUI), incluyendo un mini-manual de usuario.
+
+El diseño de la interfaz gráfica de usuario (GUI) se realizó utilizando JavaScript y la librería React. El objetivo principal fue crear una interfaz intuitiva y amigable para el usuario, facilitando la interacción con las diferentes funcionalidades de la aplicación.
+
+    React: Se eligió React por su capacidad para manejar interfaces de usuario dinámicas y su facilidad para crear componentes reutilizables.
+    Axios: Utilizamos Axios para gestionar las solicitudes HTTP, permitiendo la comunicación eficiente con el backend.
+    Manipulación de Archivos y Cámara: La manipulación de archivos y el acceso a la cámara se manejaron con componentes de React y APIs nativas de JavaScript, proporcionando una experiencia fluida y responsiva.
+
+La GUI está diseñada para ser responsiva, adaptándose a diferentes tamaños de pantalla para asegurar una experiencia de usuario consistente en dispositivos móviles y de escritorio.
+
 
 ### Mini-Manual de Usuario
-Instrucciones básicas para el uso de la aplicación, explicando las principales funcionalidades y cómo interactuar con la GUI.
+Home
+
+En la sección Home, se presenta el nombre de la aplicación y los integrantes del equipo. Esta sección sirve como punto de entrada a la aplicación.
+
+    Nombre de la Aplicación e Integrantes: Muestra el nombre del proyecto y los nombres de los miembros del equipo.
+
+Natural Language
+
+Esta sección permite a los usuarios ingresar consultas de lenguaje natural sobre una base de datos de letras de canciones de Spotify.
+
+    Consulta de Lenguaje Natural: Los usuarios pueden escribir consultas en lenguaje natural para buscar en la base de datos.
+    Top-k Respuestas: Permite especificar el número de respuestas que se desean obtener.
+    Método de Indexación: Los usuarios pueden elegir el método de indexación deseado (Postgres o Custom).
+
+Pasos para utilizar esta sección:
+
+    Ingresar la consulta en el campo de texto.
+    Especificar el número de respuestas deseadas en el campo "Top-k".
+    Seleccionar el método de indexación.
+    Hacer clic en el botón "Execute" para obtener los resultados.
+
+Multimedia
+
+En esta sección, los usuarios pueden ingresar imágenes o tomar fotos para que sean reconocidas y obtener información sobre ellas.
+
+    Ingreso de Contenido Multimedia: Permite cargar imágenes o tomar fotos usando la cámara del dispositivo.
+    Top-k Resultados: Especifica el número de resultados deseados.
+    Método de Indexación: Seleccionar el método de indexación para la búsqueda.
+    Filtrado de Variables: Ofrece la posibilidad de filtrar las variables entregadas por el backend para personalizar los resultados mostrados.
+
+Pasos para utilizar esta sección:
+
+    Cargar una imagen o tomar una foto.
+    Especificar el número de resultados deseados en el campo "Top-k".
+    Seleccionar el método de indexación.
+    (Opcional) Filtrar las variables según las preferencias del usuario.
+    Hacer clic en el botón "Execute" para obtener los resultados.
+
 
 ### Screenshots de la GUI
-Imágenes de la interfaz gráfica que muestran diferentes vistas y funcionalidades de la aplicación.
+
+![screenshot_20240719_062715](https://github.com/user-attachments/assets/0a5aecc1-487c-4b85-b94d-3f004d0cf79f)
+
+![screenshot_20240719_062721](https://github.com/user-attachments/assets/1e37d495-4661-48e0-a4a8-0e9b41285132)
+
+![screenshot_20240719_062727](https://github.com/user-attachments/assets/c0baf479-9e4a-4e40-8c95-256c3a9c710d)
+
 
 ### Análisis Comparativo Visual con Otras Implementaciones
-Comparación visual de nuestra implementación con otras soluciones existentes, destacando las mejoras y ventajas.
+En esta sección se realiza una comparación visual de nuestra implementación con otras soluciones existentes, destacando las mejoras y ventajas que hemos incorporado.
+Comparación de Interfaces
+
+    Interfaz de Usuario: Nuestra interfaz es más intuitiva y fácil de usar en comparación con otras implementaciones que pueden ser más complicadas o menos atractivas visualmente.
+    Experiencia de Usuario: Nos enfocamos en crear una experiencia de usuario fluida, con tiempos de respuesta rápidos y una navegación sencilla.
+    Responsividad: A diferencia de algunas otras implementaciones que pueden no estar optimizadas para dispositivos móviles, nuestra aplicación se adapta a diferentes tamaños de pantalla, proporcionando una experiencia consistente.
+
+Funcionalidades Adicionales
+
+    Descarga de Resultados en JSON: A diferencia de algunas otras aplicaciones, permitimos a los usuarios descargar los resultados en formato JSON, facilitando el análisis y la manipulación de datos.
+    Filtrado de Variables: Ofrecemos la posibilidad de filtrar las variables entregadas por el backend, lo que permite a los usuarios personalizar los resultados según sus necesidades específicas.
+
 
 ## Experimentación
 ### Tablas y Gráficos de los Resultados Experimentales
