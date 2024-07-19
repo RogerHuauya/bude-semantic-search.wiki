@@ -270,7 +270,7 @@ Pasos para utilizar esta sección:
 En esta sección se realiza una comparación visual de nuestra implementación con otras soluciones existentes, destacando las mejoras y ventajas que hemos incorporado.
 Comparación de Interfaces
 
-    *Interfaz de Usuario*: Nuestra interfaz es más intuitiva y fácil de usar en comparación con otras implementaciones que pueden ser más complicadas o menos atractivas visualmente.
+    Interfaz de Usuario: Nuestra interfaz es más intuitiva y fácil de usar en comparación con otras implementaciones que pueden ser más complicadas o menos atractivas visualmente.
     Experiencia de Usuario: Nos enfocamos en crear una experiencia de usuario fluida, con tiempos de respuesta rápidos y una navegación sencilla.
     Responsividad: A diferencia de algunas otras implementaciones que pueden no estar optimizadas para dispositivos móviles, nuestra aplicación se adapta a diferentes tamaños de pantalla, proporcionando una experiencia consistente.
 
