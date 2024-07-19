@@ -151,6 +151,8 @@ Primero iniciamos nuestra lista vacia la cual será la respuesta. Luego recorrer
 
 Finalmente devolvemos la lista de IDs más cercanos.
 
+![Index R-Tree](https://drive.google.com/file/d/16d-6LgWEsuJ1lbCrslYRLPqlmNigFuSk/view?usp=sharing)
+
 #### KNN-rtree: 
 Primero tenemos que tener en consideración que el árbol ya está construido, esta búsqueda tendrá una variable que será la distancia al punto más alejado, inicialmente es INF y también tendremos nuestro maxheap vacio. La búsqueda se hará secuencial a los hijos del nodo actual donde estemos, iremos bajando en los nodos verificando que la distancia máxima actual es mayor a la distancia hacia el hijo del nodo actual, hasta encontrar las hojas. Una vez lleguemos a una hoja, entraremos sequencialmente a cada valor de esta y repetiremos los pasos que consideramos en la busqueda sequencial: 
 
