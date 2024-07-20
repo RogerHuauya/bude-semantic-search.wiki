@@ -298,20 +298,20 @@ Presentación de los resultados de los experimentos realizados, incluyendo tabla
 | 64000 |836.413 ms|    38.912 ms  |
 
 ### Análisis y Discusión
-Hemos observado que la búsqueda K-Nearest del R-tree es más rápida que la búsqueda secuencial. Por otro lado, el índice de PostgreSQL toma más tiempo que ambos métodos. Esto puede explicarse porque PostgreSQL procesa todos los embeddings de la imagen, a diferencia de los otros dos métodos que solo utilizan 100 embeddings.
+1. Vemos que el K-Nearest Search del Rtree funciona más rápido que su búsqueda sequencial. 
 
-![Screenshot from 2024-07-19 20-45-55](https://github.com/user-attachments/assets/5bb57ce3-e0b8-4bab-9bca-e82dc3039a0a)
+![Screenshot from 2024-07-19 10-59-56](https://github.com/user-attachments/assets/3c609d36-8de6-4b75-b2aa-60595dc41229)
 
-2. Observamos que nuestro índice invertido no supera en rendimiento al índice de PostgreSQL en el contexto de índices en bases de datos. Esto se debe a que PostgreSQL utiliza algoritmos de indexación más avanzados y optimizados, además de técnicas eficientes de gestión y recuperación de datos.
+2. Vemos que nuestro Inverted-Index no supera en rendimiento al de postgreSQL
 
 ![Screenshot from 2024-07-19 11-12-03](https://github.com/user-attachments/assets/5046b90b-996a-4b35-97fb-c0ddf05bbb89)
 
-### Vídeo Experimental (+1 PC3)
-Probamos los índices del proyecto con imágenes aleatorias. Además estos también son probados con una foto tomada desde la web-cam en tiempo real, esto último se aprecia en el minuto [4:22](https://www.youtube.com/watch?v=GpGeudxMFps&t=262s)
-[Probando los índices](https://www.youtube.com/watch?v=GpGeudxMFps)
+### Vídeo Experimental
 
 
 
 Agradecimientos: A nuestro profesor Heider Sánchez, por la dedicación que mostró durante la enseñanza de esta materia.
 
-![hei](https://github.com/user-attachments/assets/84f979bb-bb6e-4ce2-aed0-f977072ee860)
+![hei](https://github.com/user-attachments/assets/0292cc7b-2b0d-4319-a26f-6fc00fa244b2)
+
+Gracias profe!
