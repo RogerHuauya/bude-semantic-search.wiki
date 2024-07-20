@@ -274,18 +274,23 @@ Funcionalidades Adicionales
     Descarga de Resultados en JSON: A diferencia de algunas otras aplicaciones, permitimos a los usuarios descargar los resultados en formato JSON, facilitando el análisis y la manipulación de datos.
     Filtrado de Variables: Ofrecemos la posibilidad de filtrar las variables entregadas por el backend, lo que permite a los usuarios personalizar los resultados según sus necesidades específicas.
 
-
 ## Experimentación
 ### Tablas y Gráficos de los Resultados Experimentales
 Presentación de los resultados de los experimentos realizados, incluyendo tablas y gráficos que muestren el rendimiento y eficiencia de las técnicas implementadas.
 
-| K value | R-tree | Sequential |
+La siguiente tabla compara el tiempo de ejecución (en segundos) para la búsqueda K-Nearest utilizando un R-tree versus una búsqueda secuencial a diferentes valores de K.
+
+| K value | Top-K-tree | Sequential |
 |--------------|--------------|--------------|
 | 5 | 0.00326 | 0.09807 |
 | 50 | 0.00671 | 0.14304 |
 | 500 | 0.01044 | 0.17004 |
 | 1000 | 0.03004 | 0.22070 |
 | 2000 | 0.05893 | 0.60314 |
+
+Los resultados muestran que la búsqueda con Top-K-tree es consistentemente más rápida que la búsqueda secuencial para todos los valores de K. A medida que el valor de K aumenta, el tiempo de ejecución también incrementa, pero la búsqueda secuencial experimenta un crecimiento más significativo en el tiempo de ejecución en comparación con el R-tree.
+
+La siguiente tabla muestra los tiempos de ejecución (en milisegundos) de nuestro índice invertido personalizado ("MyIndex") en comparación con el índice de PostgreSQL para diferentes tamaños de N.
 
 | N  | MyIndex (Time) | PostgreSQL |
 |----|----------------|-----------------------------|
@@ -297,6 +302,10 @@ Presentación de los resultados de los experimentos realizados, incluyendo tabla
 | 32000 |779.091 ms|    27.358 ms  |
 | 64000 |836.413 ms|    38.912 ms  |
 
+Los resultados indican que el índice de PostgreSQL es significativamente más rápido que nuestro índice invertido personalizado en todas las pruebas de tamaño N. La diferencia en rendimiento se debe a las técnicas avanzadas de optimización y gestión de datos que PostgreSQL implementa, lo que le permite manejar grandes volúmenes de datos de manera más eficiente.
+
+En resumen, estos resultados experimentales destacan la eficiencia de los índices R-tree sobre las búsquedas secuenciales y la superioridad del índice de PostgreSQL en comparación con nuestro índice invertido personalizado.
+
 ### Análisis y Discusión
 1. Vemos que el K-Nearest Search del Rtree funciona más rápido que su búsqueda sequencial. 
 
@@ -307,8 +316,6 @@ Presentación de los resultados de los experimentos realizados, incluyendo tabla
 ![Screenshot from 2024-07-19 11-12-03](https://github.com/user-attachments/assets/5046b90b-996a-4b35-97fb-c0ddf05bbb89)
 
 ### Vídeo Experimental
-
-
 
 Agradecimientos: A nuestro profesor Heider Sánchez, por la dedicación que mostró durante la enseñanza de esta materia.
 
