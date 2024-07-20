@@ -6,6 +6,8 @@ El objetivo de este proyecto es entender y aplicar los algoritmos de búsqueda y
 1. Construcción óptima de un índice invertido para tareas de búsqueda y recuperación en documentos de texto.
 2. Construcción de una estructura multidimensional (RTree) para dar soporte a la búsqueda y recuperación eficiente de imágenes y audio usando vectores característicos.
 
+![idx](https://github.com/user-attachments/assets/fc4d6fa0-a7af-4150-b26e-b14dfa2ba1b4)
+
 
 ### Descripción del Dominio de Datos y la Importancia de Aplicar Indexación
 El dominio de datos incluye grandes volúmenes de documentos textuales y objetos multimedia (imágenes y audio). La aplicación de técnicas de indexación es crucial para mejorar el rendimiento de las consultas y optimizar el uso de recursos. La indexación permite una búsqueda más rápida y eficiente, reduciendo significativamente el tiempo de respuesta y mejorando la precisión en la recuperación de información.
