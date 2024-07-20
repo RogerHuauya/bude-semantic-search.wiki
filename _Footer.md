@@ -320,7 +320,10 @@ En resumen, estos resultados experimentales destacan la eficiencia de los índic
 
 ![Screenshot from 2024-07-19 11-12-03](https://github.com/user-attachments/assets/5046b90b-996a-4b35-97fb-c0ddf05bbb89)
 
-### Vídeo Experimental
+### Vídeo Experimental (+1 PC3)
+Probamos los índices del proyecto con imágenes aleatorias. Además estos también son probados con una foto tomada desde la web-cam en tiempo real, esto último se aprecia en el minuto [4:22](https://www.youtube.com/watch?v=GpGeudxMFps&t=262s)
+[Click aquí para ver el vídeo](https://www.youtube.com/watch?v=GpGeudxMFps&t=253s)
+
 
 Agradecimientos: A nuestro profesor Heider Sánchez, por la dedicación que mostró durante la enseñanza de esta materia.
 
