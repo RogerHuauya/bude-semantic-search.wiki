@@ -142,6 +142,9 @@ Después de insertar un objeto o dividir un nodo, los MBRs de los nodos ancestro
 ### KNN Search
 En ambos, en primer lugar nos aseguramos de bajar la dimensionalidad para no provocar la maldición de esta, más adelante explicamos qué significa esta y como se da. 
 
+
+![rtr12](https://github.com/user-attachments/assets/8d21c438-757d-439a-82a6-cc2f78786bd3)
+
 #### KNN-sequential: 
 Primero iniciamos nuestra lista vacia la cual será la respuesta. Luego recorreremos todos los puntos, en cada iteración sacaremos la distancia euclidiana del punto que tenemos con el que vamos estamos iterando, luego simplemente lo añadimos a nuestra lista de respuesta con su respectiva distancia. Finalmente ordenamos la lista en base a las distancias y devolvemos del primer indice hasta el k-esimo.
 
@@ -161,6 +164,8 @@ Finalmente devolvemos la lista de IDs más cercanos.
 ### Análisis de la Maldición de la Dimensionalidad y Cómo Mitigarlo
 
 La "maldición de la dimensionalidad" es un fenómeno que ocurre cuando el número de dimensiones en un espacio de datos es muy grande, lo que puede llevar a varios problemas en el análisis de datos y en la búsqueda de datos en índices multidimensionales. Este fenómeno afecta negativamente la eficiencia y la efectividad de muchos algoritmos que funcionan bien en espacios de baja dimensión.
+
+![i5_003](https://github.com/user-attachments/assets/68e83d9a-6012-4602-a9c0-a552088b7ef3)
 
 #### Problemas Causados por la Maldición de la Dimensionalidad
 
