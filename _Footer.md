@@ -316,7 +316,8 @@ En resumen, estos resultados experimentales destacan la eficiencia de los índic
 
 El gráfico compara el rendimiento de tres métodos de búsqueda: K-R-tree, búsqueda secuencial y PostgreSQL, para diferentes valores de K. Se observa que el R-tree es significativamente más rápido que la búsqueda secuencial, especialmente para valores bajos de K, aunque su tiempo de ejecución aumenta con K. PostgreSQL, por otro lado, mantiene un rendimiento constante y eficiente, siendo más rápido que el R-tree y la búsqueda secuencial para valores altos de K. En resumen, la búsqueda secuencial siendo la menos eficiente en todos los casos.El gráfico compara el rendimiento de tres métodos de búsqueda: R-tree, búsqueda secuencial y PostgreSQL, para diferentes valores de K. Se observa que el R-tree es significativamente más rápido que la búsqueda secuencial, aunque su tiempo de ejecución aumenta con K. PostgreSQL, por otro lado, mantiene un rendimiento constante y eficiente, siendo más rápido que el R-tree y la búsqueda secuencial para valores altos de K. En resumen, PostgreSQL es la opción más adecuada para grandes valores de K, mientras que el R-tree es excelente para valores más bajos, con la búsqueda secuencial siendo la menos eficiente en todos los casos.
 
-![Uploading Screenshot from 2024-07-19 23-36-29.png…]()
+![Screenshot from 2024-07-19 23-39-43](https://github.com/user-attachments/assets/b7a572f4-8ea1-4896-bf7a-f1a60340d66e)
+
 
 
 2. Vemos que nuestro Inverted-Index no supera en rendimiento al de postgreSQL
