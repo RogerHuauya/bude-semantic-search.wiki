@@ -320,7 +320,7 @@ El gráfico compara el rendimiento de tres métodos de búsqueda: K-R-tree, bús
 
 
 
-2. El gráfico muestra una comparación de rendimiento entre nuestro InvertedIndex y PostgreSQL en función del número de entradas (N). Se observa que el InvertedIndex (línea azul) tiene tiempos de ejecución significativamente mayores que PostgreSQL (línea roja) para todos los tamaños de N evaluados. Mientras que PostgreSQL mantiene un tiempo de respuesta constante y bajo, alrededor de 40 ms incluso con el aumento del tamaño de los datos, InvertedIndex muestra un incremento gradual en el tiempo de ejecución, alcanzando aproximadamente 836 ms para 64,000 entradas. Esto indica que PostgreSQL es mucho más eficiente y escalable en comparación con MyIndex.
+2. El gráfico muestra una comparación de rendimiento entre nuestro InvertedIndex y PostgreSQL en función del número de entradas (N). Se observa que el InvertedIndex (línea azul) tiene tiempos de ejecución significativamente mayores que PostgreSQL (línea roja) para todos los tamaños de N evaluados. Mientras que PostgreSQL mantiene un tiempo de respuesta constante y bajo, alrededor de 40 ms incluso con el aumento del tamaño de los datos, MyIndex muestra un incremento gradual en el tiempo de ejecución, alcanzando aproximadamente 836 ms para 64,000 entradas. Esto indica que PostgreSQL es mucho más eficiente y escalable en comparación con MyIndex.
 
 ![Screenshot from 2024-07-19 11-12-03](https://github.com/user-attachments/assets/5046b90b-996a-4b35-97fb-c0ddf05bbb89)
 
