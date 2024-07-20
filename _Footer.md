@@ -312,4 +312,4 @@ Probamos los índices del proyecto con imágenes aleatorias. Además estos tambi
 
 Agradecimientos: A nuestro profesor Heider Sánchez, por la dedicación que mostró durante la enseñanza de esta materia.
 
-
+![hei](https://github.com/user-attachments/assets/84f979bb-bb6e-4ce2-aed0-f977072ee860)
